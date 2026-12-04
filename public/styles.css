@@ -1,0 +1,591 @@
+/*
+ * styles.css — Tema AZUL Y NEGRO para el Analizador de Fútbol "Azul Profundo".
+ * Sin frameworks CSS (cero dependencias). Responsive básico con CSS Grid.
+ */
+
+:root {
+  --bg: #05080f;
+  --bg-elev: #0b1424;
+  --bg-card: #0f1c33;
+  --bg-card-hover: #13233f;
+  --border: #1d3357;
+  --blue: #2f81f7;
+  --blue-bright: #4ea1ff;
+  --blue-deep: #0a3a8c;
+  --text: #e7eefc;
+  --text-dim: #9fb3d4;
+  --text-faint: #6b82a8;
+  --warn: #ffb020;
+  --good: #2fcf7a;
+  --bad: #ff5a6a;
+  --radius: 10px;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #0c2a5e 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #071a3a 0%, transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ---------- Cabecera ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(10, 58, 140, 0.35), transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-mark {
+  font-size: 2.6rem;
+  filter: drop-shadow(0 0 10px var(--blue));
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--blue-bright), #a9ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 24px rgba(47, 129, 247, 0.35);
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.brand-disclaimer {
+  margin: 0;
+  max-width: 320px;
+  color: var(--text-faint);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+/* ---------- Aviso de juego responsable ---------- */
+.responsible-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 26px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--warn);
+  border-left-width: 5px;
+  border-radius: var(--radius);
+  background: rgba(255, 176, 32, 0.08);
+}
+
+.responsible-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ffe6b3;
+}
+
+.responsible-banner strong {
+  color: var(--warn);
+}
+
+.responsible-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* ---------- Layout principal ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.4fr) minmax(300px, 1fr);
+  gap: 18px;
+  padding: 18px 26px 32px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--blue-bright);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+  list-style: none;
+}
+
+/* ---------- Filtros ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.filters label {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(47, 129, 247, 0.3);
+}
+
+/* ---------- Lista de partidos ---------- */
+.match-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s, background 0.15s;
+}
+
+.match-card:hover {
+  border-color: var(--blue);
+  background: #13233f;
+}
+
+.match-card.selected {
+  border-color: var(--blue-bright);
+  box-shadow: 0 0 0 2px rgba(78, 161, 255, 0.35);
+}
+
+.match-league {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.match-score {
+  color: var(--blue-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.match-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.badge-upcoming {
+  background: rgba(47, 129, 247, 0.18);
+  color: var(--blue-bright);
+}
+
+.badge-live {
+  background: rgba(255, 90, 106, 0.18);
+  color: var(--bad);
+}
+
+.badge-finished {
+  background: rgba(107, 130, 168, 0.18);
+  color: var(--text-dim);
+}
+
+/* ---------- Pronóstico ---------- */
+.prediction-content .pred-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.prediction-content .pred-sub {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 0 0 16px;
+}
+
+.prob-row {
+  margin-bottom: 12px;
+}
+
+.prob-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+.prob-label .pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-bright);
+  font-weight: 700;
+}
+
+.prob-bar {
+  height: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.prob-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.prob-fill.home {
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue-bright));
+}
+.prob-fill.draw {
+  background: linear-gradient(90deg, #4a5a76, #8aa0c4);
+}
+.prob-fill.away {
+  background: linear-gradient(90deg, #1b6b8c, #3fd0ff);
+}
+
+.recommendation {
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.recommendation .rec-head {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-faint);
+}
+
+.recommendation .rec-main {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 4px 0;
+}
+
+.conf {
+  font-weight: 700;
+}
+.conf-alta {
+  color: var(--good);
+}
+.conf-media {
+  color: var(--warn);
+}
+.conf-baja {
+  color: var(--text-dim);
+}
+
+.factors {
+  margin-top: 16px;
+}
+
+.factors h3 {
+  font-size: 0.95rem;
+  color: var(--blue-bright);
+  margin: 0 0 8px;
+}
+
+.factor-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.factor-grid .fk {
+  color: var(--text-dim);
+}
+
+.factor-grid .fv {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pred-note {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ---------- Panel lateral: en vivo + chat ---------- */
+.panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bad);
+  margin-left: 6px;
+  box-shadow: 0 0 8px var(--bad);
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.live-ticker {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.live-ticker li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
+}
+
+.live-ticker li.ev-goal {
+  border-color: var(--good);
+}
+.live-ticker li.ev-card {
+  border-color: var(--warn);
+}
+.live-ticker li.ev-fulltime {
+  border-color: var(--blue);
+}
+
+.live-ev-match {
+  color: var(--blue-bright);
+  font-weight: 700;
+}
+
+.live-ev-score {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Chat ---------- */
+.chat-hint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  margin: 0 0 10px;
+}
+
+.chat-join,
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.chat-join label {
+  display: none;
+}
+
+button {
+  background: linear-gradient(90deg, var(--blue-deep), var(--blue));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+.chat-box {
+  margin-top: 12px;
+}
+
+.chat-box.hidden {
+  display: none;
+}
+
+.chat-messages {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-messages li {
+  font-size: 0.86rem;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.chat-messages li.msg-system {
+  background: transparent;
+  border: none;
+  color: var(--text-faint);
+  font-style: italic;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+}
+
+.chat-messages li.msg-error {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.chat-nick {
+  color: var(--blue-bright);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.chat-ts {
+  color: var(--text-faint);
+  font-size: 0.72rem;
+  margin-left: 6px;
+}
+
+.connection-status {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.connection-status.online {
+  color: var(--good);
+}
+
+.connection-status.offline {
+  color: var(--bad);
+}
+
+/* ---------- Pie ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 26px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .brand-disclaimer {
+    text-align: left;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding: 16px;
+  }
+  .layout {
+    padding: 14px;
+  }
+  .responsible-banner {
+    margin: 12px 14px 0;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "analizador-apuestas-futbol",
+  "version": "0.1.0",
+  "description": "Aplicacion web informativa de analisis de apuestas de futbol enfocada en ligas europeas y sudamericanas. No es una casa de apuestas: da datos y pronosticos informativos. Cero dependencias.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test \"server/**/*.test.mjs\"",
+    "build": "node -e \"console.log('No se requiere build: JS nativo servido tal cual.')\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

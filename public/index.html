@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Azul Profundo · Analizador de Fútbol</title>
+    <meta
+      name="description"
+      content="Herramienta informativa de análisis de fútbol para ligas europeas y sudamericanas. No es una casa de apuestas."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Cabecera con marca llamativa y subtitulo aclaratorio -->
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <div class="brand-text">
+          <h1 class="brand-title">AZUL&nbsp;PROFUNDO</h1>
+          <p class="brand-subtitle">
+            Analizador informativo de fútbol · Ligas europeas y sudamericanas
+          </p>
+        </div>
+      </div>
+      <p class="brand-disclaimer">
+        Herramienta de análisis <strong>informativo</strong>. No es una casa de
+        apuestas y no gestiona dinero.
+      </p>
+    </header>
+
+    <!-- Aviso permanente y visible de juego responsable -->
+    <aside class="responsible-banner" role="note" aria-label="Juego responsable">
+      <span class="responsible-icon" aria-hidden="true">🔞</span>
+      <p>
+        <strong>Juego responsable.</strong> Los pronósticos son
+        <strong>informativos</strong> y se basan en datos simulados de demo. No
+        garantizan resultados ni evitan pérdidas. Apuesta solo lo que puedas
+        permitirte perder. Si el juego deja de ser un entretenimiento, busca
+        ayuda.
+      </p>
+    </aside>
+
+    <main class="layout">
+      <!-- Columna izquierda: ligas y partidos -->
+      <section class="panel panel-matches" aria-labelledby="matches-heading">
+        <h2 id="matches-heading">Partidos</h2>
+        <div class="filters">
+          <label for="league-filter">Liga</label>
+          <select id="league-filter" aria-label="Filtrar por liga">
+            <option value="">Todas las ligas</option>
+          </select>
+
+          <label for="status-filter">Estado</label>
+          <select id="status-filter" aria-label="Filtrar por estado">
+            <option value="">Todos</option>
+            <option value="upcoming">Próximos</option>
+            <option value="live">En vivo</option>
+            <option value="finished">Finalizados</option>
+          </select>
+        </div>
+        <ul id="match-list" class="match-list" aria-live="polite">
+          <li class="placeholder">Cargando partidos…</li>
+        </ul>
+      </section>
+
+      <!-- Columna central: detalle del pronostico -->
+      <section class="panel panel-prediction" aria-labelledby="prediction-heading">
+        <h2 id="prediction-heading">Pronóstico</h2>
+        <div id="prediction-content" class="prediction-content">
+          <p class="placeholder">
+            Selecciona un partido para ver su pronóstico informativo.
+          </p>
+        </div>
+      </section>
+
+      <!-- Columna derecha: en vivo + chat -->
+      <aside class="panel panel-side">
+        <section class="live-section" aria-labelledby="live-heading">
+          <h2 id="live-heading">
+            En vivo <span class="live-dot" aria-hidden="true"></span>
+          </h2>
+          <ul id="live-ticker" class="live-ticker" aria-live="polite">
+            <li class="placeholder">Esperando movimientos en vivo…</li>
+          </ul>
+        </section>
+
+        <section class="chat-section" aria-labelledby="chat-heading">
+          <h2 id="chat-heading">Chat recreativo</h2>
+          <p class="chat-hint">
+            Entra con un apodo (sin registro) y comparte el enlace para que
+            varias personas conversen en tiempo real.
+          </p>
+
+          <form id="join-form" class="chat-join">
+            <label for="nick-input">Apodo</label>
+            <input
+              id="nick-input"
+              type="text"
+              maxlength="24"
+              placeholder="Tu apodo"
+              autocomplete="off"
+            />
+            <button type="submit">Entrar al chat</button>
+          </form>
+
+          <div id="chat-box" class="chat-box hidden">
+            <ul id="chat-messages" class="chat-messages" aria-live="polite"></ul>
+            <form id="message-form" class="chat-compose">
+              <input
+                id="message-input"
+                type="text"
+                maxlength="500"
+                placeholder="Escribe un mensaje…"
+                autocomplete="off"
+              />
+              <button type="submit">Enviar</button>
+            </form>
+          </div>
+
+          <p id="connection-status" class="connection-status">Desconectado</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Azul Profundo · Datos simulados con fines informativos y recreativos.
+        Los pronósticos no garantizan resultados. Juega con responsabilidad.
+      </p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
